@@ -7,7 +7,7 @@
         <Version>0.1.0</Version>
         <Title>Sinch</Title>
         <Authors>Volodymyr Lisovskyi</Authors>
-        <Description>Sinch REST API SDK to work with sms, messaging, numbers, verification and more.</Description>
+        <Description>Official .NET SDK for the Sinch REST APIs: Conversation API (SMS, RCS, WhatsApp and more), Numbers API, Verification API, Voice API and Fax API.</Description>
         <PackageProjectUrl>https://developers.sinch.com/</PackageProjectUrl>
         <PackageIcon>icon.png</PackageIcon>
         <PackageReadmeFile>README.md</PackageReadmeFile>
