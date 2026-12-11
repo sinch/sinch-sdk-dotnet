@@ -5,7 +5,7 @@ namespace Sinch.Tests.Features
 {
     internal static class Helpers
     {
-        public const string MOCKSERVER_BASE_URL = "https://sinch-sdk-mockserver.sliplane.app";
+        public const string MOCKSERVER_BASE_URL = "https://mock.eu1tst.sdk-mockserver.staging.sinch.com";
 
         public const string MOCKSERVER_AUTH_URL = MOCKSERVER_BASE_URL + "/authentication/";
         public const string MOCKSERVER_NUMBERS_URL = MOCKSERVER_BASE_URL + "/numbers/";

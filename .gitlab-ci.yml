@@ -3,7 +3,6 @@
 # (.github/workflows), in the public repository sinch/sinch-sdk-dotnet.
 #
 # CI/CD variables (Settings > CI/CD > Variables):
-#   MOCKSERVER_REPO_TOKEN        Read-only GitHub token for sinch/sinch-sdk-mockserver   (masked, hidden; not protected, because build runs on every branch)
 #   GITHUB_SYNC_APP_CLIENT_ID    Client ID of the sinch-internal-repo-sync-bot GitHub App (protected)
 #   GITHUB_SYNC_APP_PRIVATE_KEY  Private key of that App                                 (File, protected)
 #   GITLAB_SYNC_TOKEN            Project access token, Maintainer, write_repository      (masked, hidden, protected)
@@ -59,8 +58,10 @@ build:
     - SEMVER=$(dotnet-gitversion /showvariable SemVer)
     - echo "Version $SEMVER"
 
-    - ': "${MOCKSERVER_REPO_TOKEN:?Set MOCKSERVER_REPO_TOKEN in Settings > CI/CD > Variables}"'
-    - git clone --depth 1 "https://x-access-token:${MOCKSERVER_REPO_TOKEN}@github.com/sinch/sinch-sdk-mockserver.git" sinch-sdk-mockserver
+    # The mock lives next to this project on GitLab. CI_JOB_TOKEN can read it because
+    # this project is on the mock's job token allowlist (mock project > Settings >
+    # CI/CD > Job token permissions).
+    - git clone --depth 1 "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/sinch/sinch-projects/enterprise-and-messaging/documentation/developer-experience/sdks/sinch-sdk-mockserver.git" sinch-sdk-mockserver
     - |
       features=tests/Sinch.Tests.Features/features
       mkdir -p $features/numbers $features/sms $features/voice $features/verification
